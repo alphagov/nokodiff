@@ -61,7 +61,7 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
   position: relative;
   border-left: $comparison-sidebar-width solid $light-grey;
   padding: $comparison-sidebar-padding;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 0;
 
   td::before {
     // Backup to handle any inputted classes which make use of a ::before attached to a td element
@@ -158,7 +158,6 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
   }
 
   // Inset/callout elements overrides
-
   .address, .contact {
     .diff{
       $address-offset: -16px;
@@ -412,15 +411,13 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
           left: -$comparison-sidebar-offset + $steps-list-offset;
           height: 100%;
           width: $comparison-sidebar-width;
-          min-height: auto; // 1.6em;
+          min-height: auto;
         }
       }
     }
   }
 
   // Table-specific overrides
-  $table-row-offset: -2px;
-
   table {
     overflow-x: visible;
   }
@@ -450,56 +447,27 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
 
       &:before {
         content: "−";
-        background: $removed-color;
+        background: $diff-marker-removed-color;
       }
     }
   }
 
   tr.diff {
-    position: static;
-    transform: scale(1);
-
     &.del, &.ins {
+      // otherwise displays block (overwrites default)
       display: table-row;
     }
 
     &.del::after, &.ins::after {
-      left: -$comparison-sidebar-padding + $table-row-offset;
-      // Need to account for border in row element
       height: 100%;
-      top: 1px;
-    }
 
-    // Attaching a ::before psuedoelement to a <tr> creates a phantom column so we need to hide it
-    // and instead attach one to the first-child <td>
-    &::before {
-      display: none;
-    }
+      // set width of background colour area to be viewport minus various padding values
+      max-width: $govuk-page-width - $comparison-sidebar-offset;
+      width: calc(100vw - ($comparison-sidebar-padding * 2) - $comparison-sidebar-offset);
 
-    td:first-child::before, th:first-child::before {
-      position: absolute;
-      left: -$comparison-sidebar-offset;
-      width: $comparison-sidebar-width;
-      height: 100%;
-      min-height: 1.5em;
-      top: 1px;
-      line-height: 1.5em;
-      text-align: center;
-      z-index: 10;
-    }
-
-    &.del td:first-child::before, &.del th:first-child::before {
-      color: $text-colour;
-      background-color: $diff-marker-removed-color;
-      content: "−";
-      font-weight: normal;
-    }
-
-    &.ins td:first-child::before, &.ins th:first-child::before {
-      color: $text-colour;
-      background-color: $diff-marker-added-color;
-      content: "+";
-      font-weight: normal;
+      @include govuk-media-query($from: "tablet") {
+        width: calc(100vw - ($comparison-sidebar-padding * 4) - $comparison-sidebar-offset);
+      }
     }
   }
 }
