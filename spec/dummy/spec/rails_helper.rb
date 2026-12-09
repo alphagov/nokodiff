@@ -5,6 +5,7 @@ require "rspec/rails"
 require "capybara/rails"
 require "govuk_test"
 require "percy/capybara"
+require_relative "support/chrome_158_reset_workaround"
 
 GovukTest.configure
 
