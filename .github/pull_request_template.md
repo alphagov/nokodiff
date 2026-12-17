@@ -1,1 +1,2 @@
-This repo is owned by the Content Reuse team. Please let us know in #govuk-publishing-content-reuse-dev when you raise any PRs.
+This repo is owned by the Mainstream team. Please let us know in
+#govuk-publishing-mainstream-experience-tech when you raise any PRs.
