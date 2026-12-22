@@ -166,7 +166,7 @@ GEM
     govuk_personalisation (1.2.0)
       plek (>= 1.9.0)
       rails (>= 6, < 9)
-    govuk_publishing_components (69.0.1)
+    govuk_publishing_components (72.0.0)
       chartkick
       govuk_app_config
       govuk_personalisation (>= 0.7.0)
@@ -752,7 +752,7 @@ CHECKSUMS
   googleapis-common-protos-types (1.23.0) sha256=992e740a523794d9fc5f29a504465d8fc737aaa16c930fe7228e3346860faf0a
   govuk_app_config (9.25.3) sha256=3a7d8d4ee4b205475423adeffb0cba05379e5b82345d4356b67d15ef11e558dd
   govuk_personalisation (1.2.0) sha256=8496e9e30c433846b87547b63ec65c98a64dd92fcf1b46b45e300150a24430b1
-  govuk_publishing_components (69.0.1) sha256=fb70fa71fa6313b58cbac482b790225e6deddf7eb97333e370bb2ee299f32abd
+  govuk_publishing_components (72.0.0) sha256=a2f1a15f981439267e09836635dbed461aa3ac31ec48368f78e5cba09e137068
   govuk_test (4.1.3) sha256=27334f70966fc52ebceff6b90f487ae294b577dd2b4e469ae6b2a32a44dd1bd5
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   io-console (0.9.2) sha256=efa74f891dd03c0939a931dfc6e74c2813d904763d456ea9762b0525e748db08
