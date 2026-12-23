@@ -1,3 +1,5 @@
+@use "govuk_publishing_components/base" as *;
+
 $added-color: #e6fff3;
 $diff-marker-added-color: #99ffcf;
 $removed-color: #fadede;
@@ -377,6 +379,8 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
         margin-bottom: 0.75em;
         padding-top: 0;
         padding-bottom: 0;
+        display: inline-block;
+        width: 100%;
 
         & > p {
           margin-left: $comparison-sidebar-padding;
@@ -392,6 +396,7 @@ $comparison-sidebar-offset: $comparison-sidebar-width + $comparison-sidebar-padd
 
         &::before {
           top: 0;
+          left: 0;
           margin-left: $comparison-sidebar-padding;
         }
 

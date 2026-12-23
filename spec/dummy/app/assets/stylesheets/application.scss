@@ -1,4 +1,6 @@
-$govuk-page-width: 1140px;
-
-@import "govuk_publishing_components/all-components";
-@import "../../../../../app/assets/stylesheets/nokodiff";
+@use "govuk_publishing_components/base" with (
+  $govuk-page-width: 1140px
+);
+@use "govuk_publishing_components/core" as *;
+@use "govuk_publishing_components/components/govspeak";
+@use "../../../../../app/assets/stylesheets/nokodiff";

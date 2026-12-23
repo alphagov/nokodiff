@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-23
+
+- Upgrade styles to use components gem v72.0.0
+
 ## 1.1.1 - 2026-12-07
 
 - Fix problems with the display of tables
